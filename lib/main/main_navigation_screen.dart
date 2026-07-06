@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:fooddeliveryapp/core/constants/colors.dart';
+import 'package:fooddeliveryapp/features/cart/cart_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
 
@@ -24,12 +25,13 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _screens = [
-    const HomeScreen(),
-    const PlaceholderScreen("Мои заказы"),
-    const PlaceholderScreen("Сканирование QR"),
-    const PlaceholderScreen("Корзина"),
-    const ProfileScreen(),
+  // ЭКРАНДАРДЫН ТИЗМЕСИ (Бул жерге сенин экрандарың туураланды)
+  late final List<Widget> _screens = [
+    const HomeScreen(),                  // index 0 - Башкы бет
+    const PlaceholderScreen("Мои заказы"), // index 1 - Заказдар
+    const PlaceholderScreen("Сканирование QR"), // index 2 - QR код
+    const CartScreen(),                  // index 3 - МИНЕ СЕНИН КОРЗИНАҢ УШУЛ ЖЕРГЕ КЕЛДИ!
+    const ProfileScreen(),               // index 4 - Профиль
   ];
 
   @override
@@ -41,10 +43,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         children: _screens,
       ),
 
-      // ИКОНКАЛАРЫ ЖАНА ТЕКСТТЕРИ БАР КООЗ НАВИГАЦИЯ
+      // ТӨМӨНКҮ НАВИГАЦИЯ
       bottomNavigationBar: CurvedNavigationBar(
         index: _selectedIndex,
-        height: 65.0, // Текст батыш үчүн бийиктигин бир аз чоңойттук
+        height: 65.0,
         items: <Widget>[
           _buildNavItem(0, Icons.home_rounded, "Главный"),
           _buildNavItem(1, Icons.assignment_rounded, "Заказы"),
@@ -53,20 +55,20 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           _buildNavItem(4, Icons.person_rounded, "Профиль"),
         ],
         color: Colors.white,
-        buttonBackgroundColor: AppColors.accent, // Тандалгандагы кызгылт түс
+        buttonBackgroundColor: AppColors.accent, // Тандалгандагы тегеректин түсү
         backgroundColor: Colors.transparent,
         animationCurve: Curves.easeInOutQuint,
         animationDuration: const Duration(milliseconds: 450),
         onTap: (index) {
           setState(() {
-            _selectedIndex = index;
+            _selectedIndex = index; // Басканда экранды алмаштыруу логикасы
           });
         },
       ),
     );
   }
 
-  // Ар бир баскычты текст менен бирге кура турган жардамчы функция
+  // Навигация баскычтарын куруучу функция
   Widget _buildNavItem(int index, IconData icon, String label) {
     bool isSelected = _selectedIndex == index;
 
@@ -81,7 +83,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             size: 26,
             color: isSelected ? Colors.white : Colors.grey.shade400,
           ),
-          // Эгер баскыч тандалса, текстти жашырабыз (себеби тегерекче өйдө чыгат), тандалбаса кооз жазуусу көрүнүп турат
+          // Эгер баскыч тандалса текст жашырылат, тандалбаса астында жазуусу турат
           if (!isSelected) ...[
             const SizedBox(height: 2),
             Text(
