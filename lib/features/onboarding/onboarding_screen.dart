@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/colors.dart';
-import '../auth/register_screen.dart';
+import 'package:fooddeliveryapp/core/constants/colors.dart';
+import 'package:fooddeliveryapp/features/auth/register_screen.dart';
+
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -13,91 +14,68 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  // Макеттеги 3 барактын маалыматтары
-  final List<Map<String, String>> _onboardingData = [
+  final List<Map<String, String>> onboardingData = [
     {
-      "title": "Choose your meal!",
-      "desc": "Discover delicious meals from your favorite restaurants in just a few taps.",
+      "title": "Выбирайте блюда",
+      "desc": "Сотни ресторанов и тысячи вкусных блюд прямо в вашем телефоне.",
+      "icon": "🍔"
     },
     {
-      "title": "Get a special offer!",
-      "desc": "Sign up today and enjoy exclusive discounts with a tasty deal on your first meal.",
+      "title": "Быстрая доставка",
+      "desc": "Наша курьерская служба доставит ваш заказ горячим и вовремя.",
+      "icon": "🚀"
     },
     {
-      "title": "Track your order now!",
-      "desc": "Follow your meal in real-time, from the kitchen straight to your door.",
+      "title": "Удобная оплата",
+      "desc": "Оплачивайте картой, электронным кошельком или наличными при получении.",
+      "icon": "💳"
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFFFFBF7),
       body: SafeArea(
         child: Column(
           children: [
-            // Жогору жактагы "Пропустить" баскычы
+            // "Пропустить" баскычы басылганда Регистрацияга өтөт
             Align(
               alignment: Alignment.topRight,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16, top: 8),
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const RegisterScreen()));
-                  },
-                  child: const Text("Skip", style: TextStyle(color: Colors.grey, fontSize: 16)),
-                ),
+              child: TextButton(
+                onPressed: () {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => const RegisterScreen())
+                  );
+                },
+                child: const Text("Пропустить", style: TextStyle(color: Colors.grey, fontSize: 16)),
               ),
             ),
 
-            // Барактардын өзгөрүү бөлүгү (Сүрөт жана Текст)
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
                 onPageChanged: (index) {
-                  setState(() {
-                    _currentPage = index;
-                  });
+                  setState(() => _currentPage = index);
                 },
-                itemCount: _onboardingData.length,
+                itemCount: onboardingData.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.all(32.0),
+                    padding: const EdgeInsets.all(40.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Макеттегидей чоң кызгылт-сары фондогу иконка/сүрөт орду
-                        Container(
-                          width: double.infinity,
-                          height: 280,
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(32),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              index == 0
-                                  ? Icons.restaurant_menu
-                                  : index == 1
-                                  ? Icons.local_offer_outlined
-                                  : Icons.map_outlined,
-                              size: 100,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ),
+                        Text(onboardingData[index]["icon"]!, style: const TextStyle(fontSize: 100)),
                         const SizedBox(height: 40),
-                        // Башкы текст
                         Text(
-                          _onboardingData[index]["title"]!,
-                          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.textDark),
-                          textAlign: TextAlign.center,
+                          onboardingData[index]["title"]!,
+                          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textDark),
                         ),
-                        const SizedBox(height: 16),
-                        // Кошумча түшүндүрмө текст
+                        const SizedBox(height: 20),
                         Text(
-                          _onboardingData[index]["desc"]!,
-                          style: const TextStyle(fontSize: 15, color: Colors.grey, height: 1.5),
+                          onboardingData[index]["desc"]!,
+                          style: const TextStyle(fontSize: 16, color: Colors.grey),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -107,54 +85,51 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-            // Төмөнкү чекиттер (Indicators) жана Баскычтар
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+              padding: const EdgeInsets.all(30.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Чекиттер (Кайсы баракта экенин көрсөтөт)
                   Row(
                     children: List.generate(
-                      _onboardingData.length,
-                          (index) => AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
+                      onboardingData.length,
+                          (index) => Container(
                         margin: const EdgeInsets.only(right: 8),
                         height: 8,
                         width: _currentPage == index ? 24 : 8,
                         decoration: BoxDecoration(
-                          color: _currentPage == index ? AppColors.primary : Colors.grey[300],
+                          color: _currentPage == index ? AppColors.accent : Colors.grey.shade300,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
                     ),
                   ),
 
-                  // Кийинки же Баштоо баскычы
+                  // "Начать" баскычы басылганда да Регистрацияга өтөт
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                    ),
                     onPressed: () {
-                      if (_currentPage == _onboardingData.length - 1) {
-                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const RegisterScreen()));
-                      } else {
-                        _pageController.nextPage(
-                          duration: const Duration(milliseconds: 400),
-                          curve: Curves.easeInOut,
+                      if (_currentPage == onboardingData.length - 1) {
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (context) => const RegisterScreen())
                         );
+                      } else {
+                        _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeIn);
                       }
                     },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.accent,
+                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    ),
                     child: Text(
-                      _currentPage == _onboardingData.length - 1 ? "Get Started" : "Next",
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      _currentPage == onboardingData.length - 1 ? "Начать" : "Далее",
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
               ),
-            ),
+            )
           ],
         ),
       ),
